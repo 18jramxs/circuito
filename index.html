@@ -70,19 +70,20 @@
 
   /* croquis: tema oscuro por defecto (igual que el resto de la app) */
   --cq-line: rgba(255,255,255,0.86);
-  --cq-line-2: rgba(255,255,255,0.5);
-  --cq-text: rgba(255,255,255,0.78);
-  --cq-text-dim: rgba(255,255,255,0.45);
+  --cq-line-2: rgba(255,255,255,0.55);
+  --cq-text: rgba(255,255,255,0.92);
+  --cq-text-dim: rgba(255,255,255,0.8);
   --cq-accent: var(--green);
-  --cq-bg: transparent;
+  --cq-bg: #0a0a0c;
 }
 @media (prefers-color-scheme: light) {
   .croquis-wrap {
     --cq-line: rgba(10,10,14,0.88);
-    --cq-line-2: rgba(10,10,14,0.5);
-    --cq-text: rgba(10,10,14,0.82);
-    --cq-text-dim: rgba(10,10,14,0.5);
+    --cq-line-2: rgba(10,10,14,0.55);
+    --cq-text: rgba(10,10,14,0.92);
+    --cq-text-dim: rgba(10,10,14,0.8);
     --cq-accent: #2979ff;
+    --cq-bg: #ffffff;
   }
 }
 
@@ -631,19 +632,19 @@ body::before {
    vacía de verdad.
    ============================================================ */
 
-const APP_VERSION = 1;
-const APP_BUILD_DATE = "02 dic 2026 19:56";
+const APP_VERSION = 2;
+const APP_BUILD_DATE = "03 dic 2026 23:06";
 
 const LS_SESIONES = "circuito_sesiones_v1";
 const LS_PASOS = "circuito_pasos_v1";
 
 const DEFAULT_PASOS = [
-  { id: 1, nombre: "Salida y aceleración hasta la pica 1", orden: 1 },
-  { id: 2, nombre: "Cambio de dirección en la pica 1", orden: 2 },
-  { id: 3, nombre: "Valla por debajo del listón", orden: 3 },
-  { id: 4, nombre: "Cambio de dirección en la pica 2", orden: 4 },
-  { id: 5, nombre: "Valla por encima (1ª)", orden: 5 },
-  { id: 6, nombre: "Valla por encima (2ª) y llegada", orden: 6 },
+  { id: 1, nombre: "Salida, valla inferior por encima del listón de 0,72 m", orden: 1 },
+  { id: 2, nombre: "Diagonal cruzada hasta la pica derecha", orden: 2 },
+  { id: 3, nombre: "Giro en la pica derecha y diagonal hasta la valla superior", orden: 3 },
+  { id: 4, nombre: "Valla superior por debajo del listón de 0,65 m", orden: 4 },
+  { id: 5, nombre: "Diagonal hasta la pica izquierda", orden: 5 },
+  { id: 6, nombre: "Giro en la pica izquierda y diagonal de vuelta (cruzando el primer tramo) hasta la llegada", orden: 6 },
 ];
 
 // Baremo oficial hombres: puntos por tope de tiempo (el tiempo más lento
@@ -1332,103 +1333,128 @@ function confirmClearAll() {
 
 // ─── CROQUIS ───────────────────────────────────────────────────
 function croquisSVG() {
+  const lbl = 'paint-order="stroke" stroke="var(--cq-bg)" stroke-width="1.6" stroke-linejoin="round"';
   return `
 <div class="croquis-wrap">
-<svg class="croquis-svg" viewBox="0 0 280 500" xmlns="http://www.w3.org/2000/svg">
+<svg class="croquis-svg" viewBox="0 0 280 560" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="var(--cq-accent)"/>
     </marker>
   </defs>
 
-  <!-- terreno 3x6 -->
-  <rect x="50" y="40" width="180" height="360" fill="none" stroke="var(--cq-line)" stroke-width="2"/>
+  <!-- terreno 3x6 (pica a pica de ancho, valla a valla de largo) -->
+  <rect x="50" y="80" width="180" height="360" fill="none" stroke="var(--cq-line-2)" stroke-width="1.5" stroke-dasharray="3,4"/>
 
-  <!-- línea de salida/llegada -->
-  <line x1="50" y1="400" x2="230" y2="400" stroke="var(--cq-line)" stroke-width="3"/>
-  <text x="140" y="416" text-anchor="middle" font-size="9" fill="var(--cq-text)">SALIDA / LLEGADA</text>
+  <!-- eje central + flecha de dirección -->
+  <line x1="140" y1="500" x2="140" y2="22" stroke="var(--cq-line-2)" stroke-width="1.3" stroke-dasharray="4,4"/>
+  <path d="M140,22 L140,8" stroke="var(--cq-line-2)" stroke-width="1.5" marker-end="url(#arrow)"/>
 
-  <!-- medidas: ancho 3 m -->
-  <line x1="50" y1="430" x2="230" y2="430" stroke="var(--cq-text-dim)" stroke-width="1"/>
-  <line x1="50" y1="425" x2="50" y2="435" stroke="var(--cq-text-dim)" stroke-width="1"/>
-  <line x1="230" y1="425" x2="230" y2="435" stroke="var(--cq-text-dim)" stroke-width="1"/>
-  <text x="140" y="446" text-anchor="middle" font-size="10" fill="var(--cq-text)">3 m</text>
+  <!-- cota 6 m (valla a valla) -->
+  <line x1="250" y1="80" x2="250" y2="440" stroke="var(--cq-text-dim)" stroke-width="1.1"/>
+  <line x1="245" y1="80" x2="255" y2="80" stroke="var(--cq-text-dim)" stroke-width="1.1"/>
+  <line x1="245" y1="440" x2="255" y2="440" stroke="var(--cq-text-dim)" stroke-width="1.1"/>
+  <text x="258" y="264" text-anchor="start" dominant-baseline="middle" font-size="12" font-weight="700" fill="var(--cq-text)" ${lbl}>6 m</text>
 
-  <!-- medidas: largo 6 m -->
-  <line x1="24" y1="40" x2="24" y2="400" stroke="var(--cq-text-dim)" stroke-width="1"/>
-  <line x1="19" y1="40" x2="29" y2="40" stroke="var(--cq-text-dim)" stroke-width="1"/>
-  <line x1="19" y1="400" x2="29" y2="400" stroke="var(--cq-text-dim)" stroke-width="1"/>
-  <text x="14" y="220" text-anchor="middle" font-size="10" fill="var(--cq-text)" transform="rotate(-90 14 220)">6 m</text>
+  <!-- cota 3 m vertical (fila de picas a valla inferior) -->
+  <line x1="234" y1="260" x2="234" y2="440" stroke="var(--cq-text-dim)" stroke-width="1.1"/>
+  <line x1="229" y1="260" x2="239" y2="260" stroke="var(--cq-text-dim)" stroke-width="1.1"/>
+  <line x1="229" y1="440" x2="239" y2="440" stroke="var(--cq-text-dim)" stroke-width="1.1"/>
+  <text x="212" y="350" text-anchor="end" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="var(--cq-text)" ${lbl}>3 m</text>
 
-  <!-- picas -->
-  <circle cx="50" cy="280" r="6" fill="var(--cq-accent)"/>
-  <text x="60" y="283" font-size="9.5" fill="var(--cq-text)">PICA 1</text>
-  <circle cx="230" cy="160" r="6" fill="var(--cq-accent)"/>
-  <text x="222" y="144" text-anchor="end" font-size="9.5" fill="var(--cq-text)">PICA 2</text>
+  <!-- picas centrales, enfrentadas, separadas 3 m -->
+  <rect x="47" y="238" width="6" height="44" rx="2" fill="var(--cq-accent)"/>
+  <rect x="227" y="238" width="6" height="44" rx="2" fill="var(--cq-accent)"/>
+  <line x1="50" y1="260" x2="230" y2="260" stroke="var(--cq-text-dim)" stroke-width="1.1" stroke-dasharray="3,4"/>
+  <text x="140" y="252" text-anchor="middle" font-size="12" font-weight="700" fill="var(--cq-text)" ${lbl}>3 m</text>
+  <text x="50" y="300" text-anchor="middle" font-size="10" fill="var(--cq-text)" ${lbl}>PICA IZQ.</text>
+  <text x="230" y="300" text-anchor="middle" font-size="10" fill="var(--cq-text)" ${lbl}>PICA DCHA.</text>
 
-  <!-- valla A (debajo / encima 1ª) -->
-  <line x1="104" y1="220" x2="176" y2="220" stroke="var(--cq-line)" stroke-width="4" stroke-linecap="round"/>
-  <line x1="104" y1="214" x2="104" y2="226" stroke="var(--cq-line)" stroke-width="3"/>
-  <line x1="176" y1="214" x2="176" y2="226" stroke="var(--cq-line)" stroke-width="3"/>
-  <text x="140" y="211" text-anchor="middle" font-size="8.5" fill="var(--cq-text)">VALLA · 1,20 m</text>
-  <text x="140" y="235" text-anchor="middle" font-size="8" fill="var(--cq-text-dim)">listón 0,65 / 0,72 m</text>
+  <!-- valla superior (postes 1,20 m de alto, 1,20 m entre sí; se pasa por debajo) -->
+  <line x1="104" y1="62" x2="104" y2="98" stroke="var(--cq-line)" stroke-width="2.5"/>
+  <line x1="176" y1="62" x2="176" y2="98" stroke="var(--cq-line)" stroke-width="2.5"/>
+  <ellipse cx="104" cy="99" rx="7" ry="2.6" fill="var(--cq-line-2)"/>
+  <ellipse cx="176" cy="99" rx="7" ry="2.6" fill="var(--cq-line-2)"/>
+  <line x1="104" y1="80" x2="176" y2="80" stroke="var(--cq-line)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="104" y1="52" x2="104" y2="80" stroke="var(--cq-text-dim)" stroke-width="1"/>
+  <line x1="176" y1="52" x2="176" y2="80" stroke="var(--cq-text-dim)" stroke-width="1"/>
+  <line x1="104" y1="52" x2="176" y2="52" stroke="var(--cq-text-dim)" stroke-width="1"/>
+  <text x="140" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--cq-text)" ${lbl}>1,20 m</text>
+  <text x="140" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cq-text)" ${lbl}>listón 0,65 m</text>
+  <text x="140" y="153" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cq-text)" ${lbl}>listón 0,72 m</text>
 
-  <!-- valla B (encima 2ª) -->
-  <line x1="104" y1="328" x2="176" y2="328" stroke="var(--cq-line)" stroke-width="4" stroke-linecap="round"/>
-  <line x1="104" y1="322" x2="104" y2="334" stroke="var(--cq-line)" stroke-width="3"/>
-  <line x1="176" y1="322" x2="176" y2="334" stroke="var(--cq-line)" stroke-width="3"/>
-  <text x="140" y="319" text-anchor="middle" font-size="8.5" fill="var(--cq-text)">VALLA · 1,20 m</text>
-  <text x="140" y="343" text-anchor="middle" font-size="8" fill="var(--cq-text-dim)">listón 0,65 / 0,72 m</text>
+  <!-- valla inferior (misma pieza, se pasa por encima) -->
+  <line x1="104" y1="422" x2="104" y2="458" stroke="var(--cq-line)" stroke-width="2.5"/>
+  <line x1="176" y1="422" x2="176" y2="458" stroke="var(--cq-line)" stroke-width="2.5"/>
+  <ellipse cx="104" cy="459" rx="7" ry="2.6" fill="var(--cq-line-2)"/>
+  <ellipse cx="176" cy="459" rx="7" ry="2.6" fill="var(--cq-line-2)"/>
+  <line x1="104" y1="440" x2="176" y2="440" stroke="var(--cq-line)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="104" y1="468" x2="104" y2="440" stroke="var(--cq-text-dim)" stroke-width="1"/>
+  <line x1="176" y1="468" x2="176" y2="440" stroke="var(--cq-text-dim)" stroke-width="1"/>
+  <line x1="104" y1="468" x2="176" y2="468" stroke="var(--cq-text-dim)" stroke-width="1"/>
+  <text x="140" y="483" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--cq-text)" ${lbl}>1,20 m</text>
+  <text x="140" y="364" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cq-text)" ${lbl}>listón 0,65 m</text>
+  <text x="140" y="378" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--cq-text)" ${lbl}>listón 0,72 m</text>
 
-  <!-- recorrido -->
-  <!-- 1: salida -> pica 1 (continua), termina un poco antes del punto para no fundirse con la pica -->
-  <path d="M80,400 L54,295" fill="none" stroke="var(--cq-line)" stroke-width="2.2" marker-end="url(#arrow)"/>
-  <circle cx="68" cy="345" r="9" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.3"/>
-  <text x="68" y="348.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--cq-accent)">1</text>
+  <!-- línea de salida / llegada -->
+  <line x1="60" y1="500" x2="220" y2="500" stroke="var(--cq-line)" stroke-width="3"/>
+  <text x="140" y="518" text-anchor="middle" font-size="11" font-weight="700" fill="var(--cq-text)" ${lbl}>SALIDA / LLEGADA</text>
 
-  <!-- 2: giro en pica 1 (hacia fuera del terreno, a la izquierda) -->
-  <path d="M38,286 A14,14 0 1 1 40,268" fill="none" stroke="var(--cq-line-2)" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <circle cx="30" cy="277" r="9" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.3"/>
-  <text x="30" y="280.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--cq-accent)">2</text>
+  <!-- recorrido: rombo con cruce en aspa junto a la valla inferior -->
+  <!-- tramo 1: salida -> valla inferior (aproximación) -->
+  <path d="M140,500 L104,424" fill="none" stroke="var(--cq-line)" stroke-width="2.2"/>
+  <!-- bucle valla inferior: por ENCIMA del listón 0,72 (discontinuo) -->
+  <path d="M104,424 C68,430 64,388 100,390 C124,392 120,420 130,422" fill="none" stroke="var(--cq-line)" stroke-width="2.2" stroke-dasharray="7,5"/>
+  <!-- tramo 2: valla inferior -> pica derecha (discontinuo) -->
+  <path d="M130,422 L224,266" fill="none" stroke="var(--cq-line)" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
+  <!-- tramo 3: pica derecha -> valla superior (continuo) -->
+  <path d="M230,254 L176,98" fill="none" stroke="var(--cq-line)" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <!-- bucle valla superior: por DEBAJO del listón 0,65 (continuo) -->
+  <path d="M176,96 C212,90 216,132 180,130 C156,128 160,100 150,98" fill="none" stroke="var(--cq-line)" stroke-width="2.2"/>
+  <!-- tramo 5: valla superior -> pica izquierda (continuo) -->
+  <path d="M150,98 L56,254" fill="none" stroke="var(--cq-line)" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <!-- tramo 6: pica izquierda -> valla inferior, cruzando el tramo 2 (discontinuo) -->
+  <path d="M50,266 L176,422" fill="none" stroke="var(--cq-line)" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
+  <!-- tramo final: valla inferior -> llegada -->
+  <path d="M176,422 L140,500" fill="none" stroke="var(--cq-line)" stroke-width="2.2" marker-end="url(#arrow)"/>
 
-  <!-- 3: pica1 -> valla A (debajo) -> pica2 : continua, termina un poco antes de pica 2 -->
-  <path d="M50,280 L218,168" fill="none" stroke="var(--cq-line)" stroke-width="2.2" marker-end="url(#arrow)"/>
-  <circle cx="140" cy="220" r="9" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.3"/>
-  <text x="140" y="223.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--cq-accent)">3</text>
+  <!-- numeración de pasos -->
+  <circle cx="122" cy="461" r="9.5" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.4"/>
+  <text x="122" y="464.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cq-accent)">1</text>
 
-  <!-- 4: giro en pica 2 (hacia fuera del terreno, a la derecha — simétrico a la pica 1) -->
-  <path d="M244,180 A15,15 0 1 1 246,160" fill="none" stroke="var(--cq-line-2)" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <circle cx="261" cy="170" r="9" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.3"/>
-  <text x="261" y="173.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--cq-accent)">4</text>
+  <circle cx="195" cy="316" r="9.5" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.4"/>
+  <text x="195" y="319.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cq-accent)">2</text>
 
-  <!-- 5: pica2 -> valla A (encima, offset) : discontinua -->
-  <path d="M230,160 L164,220" fill="none" stroke="var(--cq-line)" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
-  <circle cx="200" cy="188" r="9" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.3"/>
-  <text x="200" y="191.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--cq-accent)">5</text>
+  <circle cx="230" cy="260" r="9.5" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.4"/>
+  <text x="230" y="263.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cq-accent)">3</text>
 
-  <!-- 6: valla A (offset) -> valla B (offset) -> llegada : discontinua -->
-  <path d="M164,220 L164,328 L164,400" fill="none" stroke="var(--cq-line)" stroke-width="2.2" stroke-dasharray="7,5" marker-end="url(#arrow)"/>
-  <circle cx="164" cy="328" r="9" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.3"/>
-  <text x="164" y="331.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--cq-accent)">6</text>
+  <circle cx="204" cy="112" r="9.5" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.4"/>
+  <text x="204" y="115.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cq-accent)">4</text>
+
+  <circle cx="50" cy="260" r="9.5" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.4"/>
+  <text x="50" y="263.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cq-accent)">5</text>
+
+  <circle cx="94" cy="317" r="9.5" fill="var(--cq-bg)" stroke="var(--cq-accent)" stroke-width="1.4"/>
+  <text x="94" y="320.5" text-anchor="middle" font-size="10" font-weight="700" fill="var(--cq-accent)">6</text>
 </svg>
 <div class="croquis-legend">
   <div class="lg-item"><span class="lg-swatch"></span> línea continua — se pasa por debajo del listón</div>
   <div class="lg-item"><span class="lg-swatch dash"></span> línea discontinua — se pasa por encima del listón</div>
 </div>
 <div class="croquis-steps">
-  <div><b>1</b>Salida de pie tras la línea, carrera hasta la pica 1.</div>
-  <div><b>2</b>Cambio de dirección en la pica 1.</div>
-  <div><b>3</b>Valla por debajo del listón, hacia la pica 2.</div>
-  <div><b>4</b>Cambio de dirección en la pica 2.</div>
-  <div><b>5</b>Valla por encima (1ª).</div>
-  <div><b>6</b>Valla por encima (2ª) y llegada — el crono se para al tocar el suelo tras superarla con todo el cuerpo.</div>
+  <div><b>1</b>Salida, valla inferior por encima del listón de 0,72 m.</div>
+  <div><b>2</b>Diagonal cruzada hasta la pica derecha.</div>
+  <div><b>3</b>Giro en la pica derecha y diagonal hasta la valla superior.</div>
+  <div><b>4</b>Valla superior por debajo del listón de 0,65 m.</div>
+  <div><b>5</b>Diagonal hasta la pica izquierda.</div>
+  <div><b>6</b>Giro en la pica izquierda y diagonal de vuelta, cruzando el tramo 2, hasta la llegada — el crono se para al tocar el suelo tras cruzar la línea.</div>
 </div>
 </div>
 <div class="measures-list">
   <div class="measure-row"><span>Terreno</span><b>3 m × 6 m</b></div>
-  <div class="measure-row"><span>Picas</span><b>2, en los laterales</b></div>
-  <div class="measure-row"><span>Vallas</span><b>2, de 1,20 m de ancho</b></div>
-  <div class="measure-row"><span>Listón</span><b>0,65 m (bajo) · 0,72 m (alto)</b></div>
+  <div class="measure-row"><span>Picas</span><b>2, centrales, enfrentadas a 3 m</b></div>
+  <div class="measure-row"><span>Vallas</span><b>2, una arriba y otra abajo, de 1,20 m de ancho</b></div>
+  <div class="measure-row"><span>Listón</span><b>0,65 m (bajo) · 0,72 m (alto), mismo caballete</b></div>
 </div>
 <div class="sett-note" style="padding-top:12px">Es nulo si se modifica el recorrido, se derriba un elemento, se apoya en él o se agarra voluntariamente. Rozar no anula.</div>
 `;
