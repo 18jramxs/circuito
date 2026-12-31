@@ -1,37 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <!-- Icono de Circuito: lectura abstracta del recorrido real.
-       Las dos diagonales que se cruzan son los tramos cruzados del circuito,
-       los dos puntos son las picas centrales enfrentadas y la barra de arriba
-       es el listón. Pensado para leerse a 40 px: trazo grueso, pocas piezas y
-       nada de detalle fino. Acento volt lime, el mismo de gym-tracker. -->
-  <defs>
-    <linearGradient id="fondo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#17171d"/>
-      <stop offset="1" stop-color="#050507"/>
-    </linearGradient>
-    <linearGradient id="trazo" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d6ff74"/>
-      <stop offset="1" stop-color="#b6ff2e"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Icono de Circuito: un banderín, el de marcar el recorrido.
+       Mismo criterio que el icono de estudio-tracker (la "E"): una sola
+       figura blanca maciza sobre negro, sin degradados, sin borde y sin
+       segundo color, para que se lea igual de limpia a 28 px que a 180. -->
+  <rect width="1024" height="1024" fill="#000000"/>
 
-  <rect width="512" height="512" rx="114" fill="url(#fondo)"/>
-  <rect x="1.5" y="1.5" width="509" height="509" rx="112.5" fill="none"
-        stroke="#ffffff" stroke-opacity="0.09" stroke-width="3"/>
+  <!-- mástil -->
+  <rect x="330" y="236" width="62" height="552" rx="31" fill="#ffffff"/>
 
-  <!-- el listón -->
-  <rect x="150" y="122" width="212" height="17" rx="8.5"
-        fill="#ffffff" fill-opacity="0.82"/>
-
-  <!-- los dos tramos cruzados -->
-  <g fill="none" stroke="url(#trazo)" stroke-width="34" stroke-linecap="round">
-    <path d="M150 386 L362 196"/>
-    <path d="M362 386 L150 196"/>
-  </g>
-
-  <!-- las dos picas centrales -->
-  <circle cx="150" cy="291" r="25" fill="#050507"/>
-  <circle cx="150" cy="291" r="25" fill="none" stroke="#ffffff" stroke-width="13"/>
-  <circle cx="362" cy="291" r="25" fill="#050507"/>
-  <circle cx="362" cy="291" r="25" fill="none" stroke="#ffffff" stroke-width="13"/>
+  <!-- banderín -->
+  <path d="M392 268 L742 398 L392 528 Z"
+        fill="#ffffff" stroke="#ffffff" stroke-width="46"
+        stroke-linejoin="round" stroke-linecap="round"/>
 </svg>
