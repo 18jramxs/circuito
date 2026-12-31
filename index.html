@@ -103,7 +103,7 @@
     --cq-line-2: rgba(10,10,14,0.55);
     --cq-text: rgba(10,10,14,0.92);
     --cq-text-dim: rgba(10,10,14,0.8);
-    --cq-accent: #2979ff;
+    --cq-accent: var(--green);
     --cq-bg: #ffffff;
   }
 }
@@ -115,13 +115,34 @@ body {
   overflow-x: hidden;
   position: relative;
 }
+/* Fondo de escenario — el mismo que gym-tracker: una lavada de luz blanca
+   con un toque naranja abajo, a la deriva muy despacio. Antes aquí había
+   azul y lima, que era lo que hacía que la app se viera de otro color. */
 body::before {
   content: "";
-  position: fixed; inset: 0;
+  position: fixed; inset: -4%;
   background:
-    radial-gradient(900px 500px at 15% -8%, rgba(41,121,255,0.10), transparent 60%),
-    radial-gradient(700px 480px at 100% 10%, rgba(182,255,46,0.06), transparent 60%);
+    radial-gradient(ellipse 100% 60% at 80% -10%, rgba(255,255,255,0.108) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 0% 100%, rgba(255,255,255,0.05) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 60% 110%, rgba(255,107,0,0.10) 0%, transparent 60%);
   pointer-events: none; z-index: 0;
+  animation: meshDrift 54s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes meshDrift {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(-1.5%, 1%, 0) scale(1.035); }
+  100% { transform: translate3d(1%, -1.2%, 0) scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
+
+/* Grano muy flojo para matar el bandeado de los degradados. */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 3px 3px;
+  pointer-events: none; z-index: 0; opacity: 0.4;
 }
 .screen, .header, .bottom-nav, .toast { position: relative; z-index: 1; }
 
@@ -187,7 +208,7 @@ body::before {
   transition: color 0.28s ease, transform 0.22s var(--ease-pop);
 }
 .nav-btn.active { color: #fff; }
-.nav-btn.active .nav-icon { color: #fff; filter: drop-shadow(0 0 8px rgba(120,170,255,0.4)); }
+.nav-btn.active .nav-icon { color: #fff; filter: drop-shadow(0 0 8px rgba(255,255,255,0.35)); }
 .nav-btn:active { transform: scale(0.92); }
 .nav-indicator {
   position: absolute; top: 6px; bottom: 6px; left: 0;
@@ -339,7 +360,7 @@ body::before {
   transition: border-color 0.18s, box-shadow 0.22s;
   min-width: 0;
 }
-.f-input:focus, .f-select:focus { border-color: var(--border-3); box-shadow: 0 0 0 3px rgba(41,121,255,0.15); }
+.f-input:focus, .f-select:focus { border-color: var(--border-3); box-shadow: 0 0 0 3px rgba(255,255,255,0.12); }
 .f-input::placeholder { color: var(--text-3); font-family: var(--font-sans); font-weight: 400; }
 .f-select { font-family: var(--font-sans); font-weight: 600; color-scheme: dark; cursor: pointer; }
 .in-tiempo { width: 78px; text-align: center; flex-shrink: 0; }
@@ -371,7 +392,7 @@ body::before {
 
 /* —— Info button (croquis) ———————————————————————— */
 .info-link {
-  background: var(--blue-bg); border: 1px solid rgba(41,121,255,0.3); color: var(--blue2);
+  background: var(--blue-bg); border: 1px solid var(--border-2); color: var(--blue2);
   border-radius: var(--r-pill); padding: 8px 14px; font-size: 12px; font-weight: 700;
   cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; gap: 6px;
 }
@@ -549,21 +570,28 @@ button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90d
 .toast.ok { border-color: rgba(182,255,46,0.5); color: var(--green); }
 
 /* —— Modal ————————————————————————————————————— */
+/* Mismo fondo y mismo panel que los modales de gym-tracker: la hoja pasa de
+   subir desde abajo a crecer centrada, que es como se abren allí. */
 .modal-bg {
-  display: none; position: fixed; inset: 0; background: rgba(4,6,10,0.72); z-index: 1000;
-  align-items: flex-end; justify-content: center; opacity: 0; transition: opacity 0.3s ease;
+  display: none; position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  align-items: center; justify-content: center; padding: 20px;
+  opacity: 0; transition: opacity 0.3s ease;
 }
 .modal-bg.open { display: flex; opacity: 1; }
 .modal {
-  width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto;
-  background: rgba(16,16,20,0.96);
-  backdrop-filter: var(--glass-strong); -webkit-backdrop-filter: var(--glass-strong);
-  border: 1px solid var(--border-2); border-bottom: none;
-  border-radius: var(--r-lg) var(--r-lg) 0 0;
-  padding: 18px 18px calc(env(safe-area-inset-bottom) + 24px);
-  transform: translateY(24px); transition: transform 0.32s var(--ease-out-soft);
+  width: 100%; max-width: 420px; max-height: calc(100dvh - 40px); overflow-y: auto;
+  background: linear-gradient(165deg, rgba(42,42,52,0.55), rgba(16,16,22,0.68));
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: var(--shadow-card-lg);
+  border-radius: var(--r-lg);
+  padding: 24px 20px 22px;
+  transform: scale(0.94); transition: transform 0.4s var(--ease-drawer);
 }
-.modal-bg.open .modal { transform: translateY(0); }
+.modal-bg.open .modal { transform: scale(1); }
 .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .modal-title { font-size: 16px; font-weight: 800; letter-spacing: 0.2px; }
 .modal-close { background: rgba(255,255,255,0.08); border: none; color: var(--text-2); width: 30px; height: 30px; border-radius: 50%; font-size: 15px; cursor: pointer; flex-shrink: 0; }
@@ -773,8 +801,8 @@ button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90d
    vacía de verdad.
    ============================================================ */
 
-const APP_VERSION = 11;
-const APP_BUILD_DATE = "03 dic 2026 23:06";
+const APP_VERSION = 12;
+const APP_BUILD_DATE = "31 dic 2026 19:40";
 
 const LS_SESIONES = "circuito_sesiones_v1";
 const LS_PASOS = "circuito_pasos_v1";
