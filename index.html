@@ -202,6 +202,48 @@ body::before {
 }
 .nav-icon svg { display: block; }
 
+
+/* ══════════════════════════════════════════════════════════════
+   ANIMACIONES — las mismas que gym-tracker, que es la referencia.
+   Todas respetan "reducir movimiento" en el bloque del final.
+   ══════════════════════════════════════════════════════════════ */
+
+/* Entrada escalonada: los hijos directos de un .stagger-in van apareciendo
+   uno detrás de otro en vez de aparecer el bloque de golpe. Es lo que hace
+   que una pantalla se sienta viva al entrar. */
+@keyframes fadeUpSoft { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.stagger-in > * { animation: fadeUpSoft 0.5s var(--ease-out-soft) both; }
+.stagger-in > *:nth-child(1) { animation-delay: 0.04s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.10s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.16s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.22s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.28s; }
+.stagger-in > *:nth-child(6) { animation-delay: 0.34s; }
+.stagger-in > *:nth-child(7) { animation-delay: 0.40s; }
+.stagger-in > *:nth-child(n+8) { animation-delay: 0.46s; }
+
+/* Un número o contador que cambia da un golpe de escala en vez de
+   sustituirse sin más. */
+@keyframes popIn { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
+.pop { animation: popIn 0.32s cubic-bezier(0.16,1,0.3,1); }
+
+/* El icono de "aquí no hay nada" respira, para que no parezca que la
+   pantalla se ha quedado colgada. */
+@keyframes emptyBreathe { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.85; transform: scale(1.05); } }
+.empty-glyph { animation: emptyBreathe 3.4s ease-in-out infinite; }
+
+/* Las barras crecen desde la izquierda en vez de aparecer ya llenas. */
+@keyframes barGrow { from { transform: scaleX(0.02); } to { transform: scaleX(1); } }
+.bar-grow { transform-origin: left; animation: barGrow 0.6s var(--ease-out-soft) both; }
+
+/* Destello al guardar. */
+@keyframes flashOk { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.45); } 100% { box-shadow: 0 0 0 12px rgba(255,255,255,0); } }
+.flash-ok { animation: flashOk 0.6s cubic-bezier(0.22,1,0.36,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger-in > *, .pop, .empty-glyph, .bar-grow, .flash-ok { animation: none !important; }
+}
+
 /* —— Screen container ——————————————————————————— */
 .screen { display: none; padding: 14px 16px 110px; }
 .screen.active { display: block; animation: pageIn 0.36s var(--ease-out-soft) both; }
@@ -569,7 +611,7 @@ button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90d
 </div>
 
 <!-- ───── HOY ───── -->
-<div id="screen-hoy" class="screen active">
+<div id="screen-hoy" class="screen active stagger-in">
 
   <div class="hero" id="hoy-hero">
     <div class="hero-escudo" aria-hidden="true"></div>
@@ -618,11 +660,11 @@ button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90d
 
 <!-- ───── PROGRESO ───── -->
 <div id="screen-progreso" class="screen">
-  <div id="progreso-body"></div>
+  <div id="progreso-body" class="stagger-in"></div>
 </div>
 
 <!-- ───── AJUSTES ───── -->
-<div id="screen-ajustes" class="screen">
+<div id="screen-ajustes" class="screen stagger-in">
 
   <div class="sett-group card">
     <div class="sett-group-title">Circuito oficial</div>
@@ -731,7 +773,7 @@ button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90d
    vacía de verdad.
    ============================================================ */
 
-const APP_VERSION = 10;
+const APP_VERSION = 11;
 const APP_BUILD_DATE = "03 dic 2026 23:06";
 
 const LS_SESIONES = "circuito_sesiones_v1";
@@ -1222,7 +1264,7 @@ function tooltipStyle(fmt) {
 }
 function destroyProgCharts() { _progCharts.forEach(c => c.destroy()); _progCharts = []; }
 function emptyStateHTML(msg) {
-  return '<div class="empty-state"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5"/></svg>'+msg+'</div>';
+  return '<div class="empty-state"><svg class="empty-glyph" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8 15c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5"/></svg>'+msg+'</div>';
 }
 
 function renderProgreso() {
