@@ -3,23 +3,25 @@
        Mismo criterio que el icono de estudio-tracker (la "E"): una sola
        figura blanca maciza sobre negro, plana, sin degradados, sin borde y
        sin segundo color.
-       La cola de golondrina no es adorno: es lo que lo hace leer como
-       banderín de circuito y no como una bandera cualquiera. La muesca va
-       honda a propósito (un tercio del vuelo) para que no se cierre al
-       escalar: comprobado que aguanta a 28 px. -->
+
+       Es UN SOLO trazado, mástil y vuelo fundidos: dibujados como dos piezas
+       se leían separados, como un paño colgado de un palo. Y el vuelo ocupa
+       casi todo el alto para que no sobre mástil por debajo.
+
+       La cola de golondrina es lo que lo hace leer como banderín de circuito
+       y no como una bandera cualquiera. La muesca va honda a propósito (un
+       tercio del vuelo) porque una pequeña se cierra al escalar y a 28 px
+       volvería a ser un triángulo.
+
+       El desplazamiento del grupo centra la figura en el lienzo: medida con
+       su trazo, ocupa de 301 a 817 en horizontal y de 202 a 840 en vertical,
+       así que su centro caía en 559,521 en vez de en 512,512. -->
   <rect width="1024" height="1024" fill="#000000"/>
-
-  <!-- El grupo va desplazado para centrar la figura en el lienzo: contando
-       el grosor del trazo, el dibujo ocupa de 302 a 841 en horizontal y de
-       202 a 802 en vertical, así que su centro caía 60 px a la derecha y
-       10 px por encima del centro del icono. -->
-  <g transform="translate(-60, 10)">
-    <!-- mástil -->
-    <rect x="302" y="202" width="54" height="600" rx="27" fill="#ffffff"/>
-
-    <!-- banderín con cola de golondrina -->
-    <path d="M356 246 L826 330 L672 414 L826 498 L356 582 Z"
-          fill="#ffffff" stroke="#ffffff" stroke-width="30"
+  <g transform="translate(-47, -9)">
+    <path d="M318 252 A33 33 0 0 1 384 252
+             L800 368 L666 462 L800 556 L384 672
+             L384 790 A33 33 0 0 1 318 790 Z"
+          fill="#ffffff" stroke="#ffffff" stroke-width="34"
           stroke-linejoin="round"/>
   </g>
 </svg>
