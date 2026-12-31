@@ -7,7 +7,9 @@ const CACHE_NAME = `circuito-v${APP_VERSION}`;
 const CORE_ASSETS = [
   './',
   './index.html',
-  './icon.jpeg',
+  './icon.svg',
+  './icon.png',
+  './apple-touch-icon.png',
   './escudo.png',
   './vendor/chart.umd.min.js',
   './vendor/chartjs-adapter-date-fns.bundle.min.js',

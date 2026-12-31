@@ -2,14 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<link rel="apple-touch-icon" href="icon.jpeg">
-<link rel="icon" href="icon.jpeg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="512x512" href="icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Circuito">
 <meta name="theme-color" content="#050507">
 <title>Circuito</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 
 <script src="vendor/chart.umd.min.js"></script>
 <script src="vendor/chartjs-adapter-date-fns.bundle.min.js"></script>
@@ -25,13 +30,19 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; }
 
+/* Estas variables son las mismas que las de gym-tracker, que es la app de
+   referencia: cualquier cambio de aspecto se hace aquí y no en las reglas
+   de abajo. Si se tocan en gym-tracker, se tocan aquí igual. */
 :root {
+  /* superficies */
   --bg:        #050507;
   --bg-2:      #0a0a0c;
+  --bg-3:      #131318;
   --bg-card:   rgba(255,255,255,0.045);
   --bg-card-2: rgba(255,255,255,0.07);
   --bg-input:  rgba(255,255,255,0.06);
   --bg-glass-strong: rgba(20,20,26,0.55);
+  --bg-card-solid: #15151b;   /* equivalente opaco de --bg-card, sin desenfoque */
 
   --border:   rgba(255,255,255,0.08);
   --border-2: rgba(255,255,255,0.14);
@@ -42,30 +53,40 @@
   --text-3:  rgba(255,255,255,0.54);
   --text-4:  rgba(255,255,255,0.18);
 
-  --blue:    #2979ff;
-  --blue2:   #6ea8ff;
-  --blue-bg: rgba(41,121,255,0.13);
-  --green:   #b6ff2e;
+  /* El acento de la app es BLANCO, no azul — igual que en gym-tracker.
+     Los colores con significado (baremo, estado de un paso) van aparte:
+     ahí el color sí dice algo. */
+  --blue:    #ffffff;
+  --blue2:   rgba(255,255,255,0.80);
+  --blue-bg: rgba(255,255,255,0.09);
+  --green:   #b6ff2e;            /* volt lime */
   --green-bg:rgba(182,255,46,0.12);
   --red:     #ff453a;
   --red-bg:  rgba(255,69,58,0.12);
   --amber:   #ffd60a;
   --amber-bg:rgba(255,214,10,0.12);
+  --orange:  #ff6b00;
+  --orange-bg:rgba(255,107,0,0.13);
+  --pink:    #ff2d92;
+  --cyan:    #5ac8fa;
 
   --glass:   blur(28px) saturate(180%);
   --glass-strong: blur(44px) saturate(200%);
 
   --r-xs: 10px; --r-sm: 14px; --r: 20px; --r-lg: 26px; --r-pill: 100px;
 
-  --shadow-card: 0 10px 30px -8px rgba(0,0,0,0.5);
-  --shadow-card-lg: 0 16px 40px -10px rgba(0,0,0,0.55);
-  --shadow-nav: 0 14px 34px -8px rgba(0,0,0,0.6);
+  --shadow-card:    0 8px 24px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+  --shadow-card-lg: 0 18px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-nav:     0 14px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.08);
+  --shadow-cta:     0 12px 28px rgba(255,255,255,0.06);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif;
+  --font-disp:  "Bebas Neue", "Anton", "SF Pro Display", system-ui, sans-serif;
   --font-mono: "SF Mono", ui-monospace, "Roboto Mono", Menlo, monospace;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-pop: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* croquis: tema oscuro por defecto (igual que el resto de la app) */
@@ -207,7 +228,14 @@ body::before {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
   border-radius: 1px; pointer-events: none;
 }
-.card-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-3); margin-bottom: 10px; }
+/* Mismo idioma que los títulos de tarjeta de gym-tracker (.sec-title):
+   tipografía de display, no una etiqueta pequeña en mayúsculas. */
+.card-title {
+  font-family: var(--font-disp);
+  font-size: 18px; font-weight: 400;
+  text-transform: uppercase; letter-spacing: 0.6px;
+  color: var(--text); margin-bottom: 10px;
+}
 .card-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
 
 /* —— Hero (best time) —————————————————————————— */
@@ -362,6 +390,76 @@ body::before {
 .sett-row span { font-size: 14px; font-weight: 600; }
 .sett-row.danger span { color: var(--red); }
 .sett-note { font-size: 12px; color: var(--text-2); line-height: 1.4; padding: 0 2px 10px; }
+
+/* —— Secciones plegables (igual que en gym-tracker) ——
+   Desplegadas todas a la vez, Ajustes y Progreso son una lista larguísima
+   en la que hay que buscar. El título pasa a ser el botón que abre su
+   sección y todas arrancan cerradas: se ve el índice de un vistazo y se
+   abre solo lo que se va a tocar. El plegado se monta desde JS
+   (setupSettGroups) para no depender de cómo esté escrito el HTML. */
+.sett-group.card {
+  /* La caja la pone ahora el botón y el cuerpo, no el grupo. */
+  background: none; border: none; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  border-radius: 0; padding: 0; overflow: visible;
+}
+.sett-group.card::after { display: none; }
+button.sett-group-title {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; cursor: pointer; text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+  font-family: var(--font-disp);
+  font-size: 17px; font-weight: 400;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  padding: 16px 18px; margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.22s ease, border-color 0.22s ease;
+}
+button.sett-group-title[aria-expanded="true"] {
+  border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+  border-bottom-color: transparent;
+}
+button.sett-group-title .sett-chev {
+  font-size: 17px; color: var(--text-3); line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.32,0.72,0.24,1);
+}
+button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90deg); }
+.sett-group-body {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 0.34s cubic-bezier(0.32,0.72,0.24,1);
+}
+.sett-group-body > div { overflow: hidden; min-height: 0; }
+.sett-group.open .sett-group-body { grid-template-rows: 1fr; }
+/* Plegado, el cuerpo mide cero de alto pero su borde se seguiría pintando
+   y asomaría como una raya bajo el botón: el borde solo existe al abrirse. */
+.sett-group .sett-group-body > div {
+  background: var(--bg-card);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: none;
+  border-radius: 0 0 var(--r) var(--r);
+  /* Sin relleno a propósito: con el cuerpo plegado la altura es cero pero el
+     relleno se seguiría pintando, y cada sección cerrada dejaba una banda de
+     28 px bajo su botón. El margen lo ponen los hijos (regla de abajo). */
+  padding: 0;
+}
+.sett-group.open .sett-group-body > div {
+  border: 1px solid var(--border);
+  border-top: none;
+}
+/* Las filas van a sangre, con su propio relleno; el resto del contenido se
+   mete 16 px por los lados. Son márgenes y no relleno justo por lo de arriba. */
+.sett-group .sett-group-body > div > *:not(.sett-row) { margin-left: 16px; margin-right: 16px; }
+.sett-group .sett-group-body > div > *:first-child { margin-top: 14px; }
+.sett-group .sett-group-body > div > *:last-child { margin-bottom: 14px; }
+.sett-group .sett-group-body > div > .sett-row:first-child { margin-top: 0; }
+.sett-group .sett-group-body > div > .sett-row:last-child { margin-bottom: 0; }
 
 .baremo-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12.5px; }
 .baremo-table th { text-align: left; color: var(--text-3); font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; padding: 6px 8px; border-bottom: 1px solid var(--border-2); font-weight: 800; }
@@ -632,7 +730,7 @@ body::before {
    vacía de verdad.
    ============================================================ */
 
-const APP_VERSION = 2;
+const APP_VERSION = 3;
 const APP_BUILD_DATE = "03 dic 2026 23:06";
 
 const LS_SESIONES = "circuito_sesiones_v1";
@@ -1153,7 +1251,10 @@ function renderProgreso() {
 
   let html = "";
 
-  html += '<div class="chart-wrap"><div class="chart-title">Mejor tiempo por sesión</div><div class="chart-sub">Líneas discontinuas: umbrales del baremo (puntos)</div>';
+  // Cada gráfica va en su propia sección plegable, igual que Ajustes: con
+  // varios parciales registrados esto era un scroll larguísimo de gráficas
+  // y había que buscar la que interesaba.
+  html += '<div class="sett-group card"><div class="sett-group-title">Mejor tiempo por sesión</div><div class="chart-sub">Líneas discontinuas: umbrales del baremo (puntos)</div>';
   if (puntos.length) html += '<canvas id="chart-tiempos" height="220"></canvas>';
   else html += emptyStateHTML("Sin intentos válidos todavía.");
   html += '</div>';
@@ -1162,16 +1263,23 @@ function renderProgreso() {
     tramoKeys.forEach(key => {
       const [d,h] = key.split("-").map(Number);
       const pd = pasos.find(p=>p.id===d), ph = pasos.find(p=>p.id===h);
+      // El título lleva solo los números del tramo: con los nombres enteros
+      // el botón se iba a tres líneas y rompía el formato. El nombre completo
+      // va debajo, dentro de la sección.
+      const corto = (pd?pd.orden:"?") + " → " + (ph?ph.orden:"?");
       const nombre = (pd?pd.orden+". "+pd.nombre:"?") + " → " + (ph?ph.orden+". "+ph.nombre:"?");
-      html += '<div class="chart-wrap"><div class="chart-title">Parcial: '+escapeAttr(nombre)+'</div><canvas id="chart-tramo-'+key+'" height="200"></canvas></div>';
+      html += '<div class="sett-group card"><div class="sett-group-title">Parcial ' + escapeAttr(corto) + '</div>'
+            + '<div class="chart-sub">' + escapeAttr(nombre) + '</div>'
+            + '<canvas id="chart-tramo-'+key+'" height="200"></canvas></div>';
     });
   }
 
   if (hasTec) {
-    html += '<div class="chart-wrap"><div class="chart-title">Minutos de técnica por paso</div><canvas id="chart-tecnica" height="220"></canvas></div>';
+    html += '<div class="sett-group card"><div class="sett-group-title">Minutos de técnica por paso</div><canvas id="chart-tecnica" height="220"></canvas></div>';
   }
 
   body.innerHTML = html;
+  setupSettGroups();
 
   if (puntos.length) {
     const ctx = document.getElementById("chart-tiempos").getContext("2d");
@@ -1189,7 +1297,9 @@ function renderProgreso() {
     const ctx = document.getElementById("chart-tramo-"+key).getContext("2d");
     _progCharts.push(new Chart(ctx, {
       type: "line",
-      data: { datasets: [{ data: toTimePoints(data.map(d=>d.fecha), data.map(d=>d.tiempo)), borderColor: "var(--blue2)", backgroundColor: "rgba(41,121,255,0.1)", borderWidth: 2.5, pointBackgroundColor: "#6ea8ff", pointBorderColor: "#0a0a0c", pointBorderWidth: 1.5, pointRadius: 4, pointHoverRadius: 6, tension: 0.3, fill: true }] },
+      // Chart.js no resuelve variables CSS: aquí había un "var(--blue2)" que
+      // nunca pintó ese color. Van los colores del acento ya resueltos.
+      data: { datasets: [{ data: toTimePoints(data.map(d=>d.fecha), data.map(d=>d.tiempo)), borderColor: "rgba(255,255,255,0.80)", backgroundColor: "rgba(255,255,255,0.07)", borderWidth: 2.5, pointBackgroundColor: "rgba(255,255,255,0.85)", pointBorderColor: "#0a0a0c", pointBorderWidth: 1.5, pointRadius: 4, pointHoverRadius: 6, tension: 0.3, fill: true }] },
       options: { ...chartBase(), plugins: { legend:{display:false}, tooltip: tooltipStyle(v => fmt1(v)+" s") } }
     }));
   });
@@ -1465,9 +1575,61 @@ function openCroquis() {
 }
 function closeCroquis() { closeModalEl("croquis-modal-bg"); }
 
+function haptic(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch {} }
+
+// Convierte cada .sett-group en una sección plegable: el título pasa a ser
+// el botón que la abre y el resto del contenido se envuelve en un cuerpo que
+// crece de 0fr a 1fr. Se monta desde JS para no tener que escribir el HTML
+// del plegado en cada grupo, y es idempotente: volver a llamarla no vuelve a
+// montar los que ya lo están (por eso la comprobación del tagName).
+// Igual que en gym-tracker.
+function setupSettGroups() {
+  document.querySelectorAll(".sett-group").forEach(grupo => {
+    const titulo = grupo.querySelector(".sett-group-title");
+    if (!titulo || titulo.tagName === "BUTTON") return;   // ya montado
+    const nombre = titulo.textContent.trim();
+    const resto = [...grupo.children].filter(el => el !== titulo);
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "sett-group-title";
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = `<span></span><span class="sett-chev">›</span>`;
+    btn.firstChild.textContent = nombre;
+
+    const caja = document.createElement("div");
+    caja.className = "sett-group-body";
+    const interior = document.createElement("div");
+    resto.forEach(el => interior.appendChild(el));
+    caja.appendChild(interior);
+
+    titulo.replaceWith(btn);
+    grupo.appendChild(caja);
+    btn.addEventListener("click", () => {
+      const abierto = grupo.classList.toggle("open");
+      btn.setAttribute("aria-expanded", abierto ? "true" : "false");
+      haptic(8);
+      // Un canvas de Chart.js dentro de una sección cerrada se dibuja con
+      // tamaño 0 y al abrirla se queda diminuto o estirado, porque el gráfico
+      // no se entera de que su contenedor ha cambiado de alto. Al abrir hay
+      // que avisarle, una vez terminada la animación del desplegado.
+      if (abierto) setTimeout(() => resizeChartsIn(grupo), 360);
+    });
+  });
+}
+
+// Reajusta los gráficos que vivan dentro de un elemento.
+function resizeChartsIn(el) {
+  el.querySelectorAll("canvas").forEach(c => {
+    const ch = (window.Chart && Chart.getChart) ? Chart.getChart(c) : null;
+    if (ch) ch.resize();
+  });
+}
+
 // ─── INIT ──────────────────────────────────────────────────────
 document.getElementById("build-tag").textContent = "v" + APP_VERSION + " · " + APP_BUILD_DATE;
 renderHoy();
+setupSettGroups();
 updateNavIndicator(document.querySelector(".nav-btn.active"));
 
 if ("serviceWorker" in navigator) {
