@@ -1,15 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <!-- Icono de Circuito: un banderín, el de marcar el recorrido.
+  <!-- Icono de Circuito: banderín de recorrido.
        Mismo criterio que el icono de estudio-tracker (la "E"): una sola
-       figura blanca maciza sobre negro, sin degradados, sin borde y sin
-       segundo color, para que se lea igual de limpia a 28 px que a 180. -->
+       figura blanca maciza sobre negro, plana, sin degradados, sin borde y
+       sin segundo color.
+       La cola de golondrina no es adorno: es lo que lo hace leer como
+       banderín de circuito y no como una bandera cualquiera. La muesca va
+       honda a propósito (un tercio del vuelo) para que no se cierre al
+       escalar: comprobado que aguanta a 28 px. -->
   <rect width="1024" height="1024" fill="#000000"/>
 
-  <!-- mástil -->
-  <rect x="330" y="236" width="62" height="552" rx="31" fill="#ffffff"/>
+  <!-- El grupo va desplazado para centrar la figura en el lienzo: contando
+       el grosor del trazo, el dibujo ocupa de 302 a 841 en horizontal y de
+       202 a 802 en vertical, así que su centro caía 60 px a la derecha y
+       10 px por encima del centro del icono. -->
+  <g transform="translate(-60, 10)">
+    <!-- mástil -->
+    <rect x="302" y="202" width="54" height="600" rx="27" fill="#ffffff"/>
 
-  <!-- banderín -->
-  <path d="M392 268 L742 398 L392 528 Z"
-        fill="#ffffff" stroke="#ffffff" stroke-width="46"
-        stroke-linejoin="round" stroke-linecap="round"/>
+    <!-- banderín con cola de golondrina -->
+    <path d="M356 246 L826 330 L672 414 L826 498 L356 582 Z"
+          fill="#ffffff" stroke="#ffffff" stroke-width="30"
+          stroke-linejoin="round"/>
+  </g>
 </svg>
