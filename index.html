@@ -266,7 +266,7 @@ body::after {
 }
 
 /* —— Screen container ——————————————————————————— */
-.screen { display: none; padding: 14px 16px 110px; }
+.screen { display: none; padding: 14px 16px max(110px, calc(env(safe-area-inset-bottom) + 86px)); }   /* el hueco de abajo cuenta la barra de gestos */
 .screen.active { display: block; animation: pageIn 0.36s var(--ease-out-soft) both; }
 @keyframes pageIn  { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
 @keyframes pageOut { from { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
@@ -802,7 +802,7 @@ button.sett-group-title[aria-expanded="true"] .sett-chev { transform: rotate(90d
    vacía de verdad.
    ============================================================ */
 
-const APP_VERSION = 14;
+const APP_VERSION = 15;
 
 const LS_SESIONES = "circuito_sesiones_v1";
 const LS_PASOS = "circuito_pasos_v1";
