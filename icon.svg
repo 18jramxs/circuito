@@ -4,20 +4,23 @@
        figura blanca maciza sobre negro, plana, sin degradados, sin borde y
        sin segundo color.
 
-       Es UN SOLO trazado, mástil y vuelo fundidos. Dibujados como dos piezas
-       se leían separados, como un paño colgado de un palo.
+       Es UN SOLO trazado. Lo importante para que quede limpio: el vuelo
+       arranca EN el borde del mástil, no pegado a su lado. Antes el trazado
+       subía por el mástil y luego salía el triángulo, y eso dejaba un
+       escalón arriba y un recodo abajo que se veían como dos piezas mal
+       unidas.
 
-       Las esquinas redondeadas y la punta no se dibujan: salen del trazo
-       (stroke-width 32 con stroke-linejoin redondo) sobre un trazado de
-       esquinas vivas, que es lo que lo mantiene macizo al escalar.
+       Las esquinas y la punta no se dibujan: salen del trazo (stroke-width
+       36 con uniones redondas) sobre un trazado de esquinas vivas. Así el
+       radio es el mismo en todas y la forma no se afila al reducir.
 
-       El desplazamiento del grupo centra la figura en el lienzo: medida con
-       su trazo ocupa de 329 a 778 en horizontal y de 231 a 786 en vertical,
-       así que su centro caía en 553,509 en vez de en 512,512. -->
+       El desplazamiento centra la figura: medida con su trazo ocupa de 322
+       a 778 en horizontal y de 248 a 780 en vertical, así que su centro
+       caía en 550,514 en vez de en 512,512. -->
   <rect width="1024" height="1024" fill="#000000"/>
-  <g transform="translate(-41.5, 3.5)">
-    <path d="M345 247 L375 247 L762 392 L375 537 L375 770 L345 770 Z"
-          fill="#ffffff" stroke="#ffffff" stroke-width="32"
+  <g transform="translate(-38, -2)">
+    <path d="M340 266 L760 400 L384 534 L384 762 L340 762 Z"
+          fill="#ffffff" stroke="#ffffff" stroke-width="36"
           stroke-linejoin="round" stroke-linecap="round"/>
   </g>
 </svg>
